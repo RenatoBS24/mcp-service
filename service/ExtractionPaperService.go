@@ -12,25 +12,20 @@ func SavePaper(db *gorm.DB, paper model.ExtractionPaper) error {
 		(doi_url, title, publication_year, citations, publication_type, architectural_approach, suitability) 
 		VALUES (?, ?, ?, ?, ?, ?, ?)`
 
-	result, err := db.Exec(queryPaper,
+	result := db.Exec(queryPaper,
 		paper.DOIUrl, paper.Title, paper.PublicationYear,
 		paper.Citations, paper.PublicationType, paper.ArchitecturalApproach, paper.Suitability)
 
-	if err != nil {
-		return err
+	if result.Error != nil {
+		return result.Error
 	}
-	paperID, err := result.LastInsertId()
-	if err != nil {
-		return err
-	}
+	var paperID int64
+	db.Raw("SELECT LAST_INSERT_ID()").Scan(&paperID)
+
 	queryKeyword := `INSERT INTO paper_keywords (paper_id, keyword) VALUES (?, ?)`
 
 	for _, kw := range paper.Keywords {
-		_, err := db.Exec(queryKeyword, paperID, kw)
-		if err != nil {
-			continue
-		}
+		db.Exec(queryKeyword, paperID, kw)
 	}
-
 	return nil
 }

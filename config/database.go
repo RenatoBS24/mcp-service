@@ -3,7 +3,6 @@ package config
 import (
 	"fmt"
 	"log"
-	"os"
 
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
@@ -12,8 +11,8 @@ import (
 var DB *gorm.DB
 
 func ConnectDatabase() *gorm.DB {
-	dbUser := os.Getenv("DB_USER")
-	dbPass := os.Getenv("DB_PASSWORD")
+	dbUser := "root"
+	dbPass := "123456"
 	dbName := "db_papers"
 	dbHost := "127.0.0.1"
 	dbPort := "3307"
