@@ -41,7 +41,7 @@ func SearchOpenAlex(tema string) (string, error) {
 		textResponse += fmt.Sprintf("--- Paper %d ---\n", i+1)
 		textResponse += fmt.Sprintf("Título: %s\n", paper.Title)
 		textResponse += fmt.Sprintf("DOI: %s\n", paper.Doi)
-		textResponse += "Abstract o Datos: [Aquí la IA evaluará el texto]\n\n"
+		textResponse += "Abstract o Datos:\n\n"
 	}
 	return textResponse, nil
 }
